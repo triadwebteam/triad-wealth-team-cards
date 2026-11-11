@@ -1,0 +1,36 @@
+name: Release
+
+# Push a tag like v0.2.0 (matching the Version header) to publish a release
+# with the installable zip that sites update from.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check version header matches tag
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          grep -Eq "^ \* Version: +${TAG}$" triad-wealth-team-cards.php || { echo "Version header does not match tag ${TAG}"; exit 1; }
+          grep -q "define( 'TWTC_VERSION', '${TAG}' );" triad-wealth-team-cards.php || { echo "TWTC_VERSION does not match tag ${TAG}"; exit 1; }
+
+      - name: Lint PHP
+        run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+
+      - name: Build zip
+        run: |
+          mkdir -p build/triad-wealth-team-cards
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'build' --exclude '.gitignore' ./ build/triad-wealth-team-cards/
+          cd build && zip -rq triad-wealth-team-cards.zip triad-wealth-team-cards
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" build/triad-wealth-team-cards.zip --title "$GITHUB_REF_NAME" --generate-notes
