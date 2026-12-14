@@ -110,6 +110,13 @@
 
 .twtc__body { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
 .twtc .twtc__name { margin: 0; font-size: 1.125em; line-height: 1.3; transition: color var(--twtc-speed) ease; }
+.twtc .twtc__mark {
+	position: relative;
+	top: -0.5em;
+	font-size: 0.6667em;
+	line-height: 0;
+	vertical-align: baseline;
+}
 .twtc .twtc__title { margin: 4px 0 0; color: var(--twtc-muted); line-height: 1.4; transition: color var(--twtc-speed) ease; }
 
 /* Bio link: a <button> stretched over the whole card. Specificity beats the

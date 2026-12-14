@@ -3,7 +3,7 @@
  * Plugin Name:       Triad Wealth Team Cards
  * Plugin URI:        https://github.com/triadwebteam/triad-wealth-team-cards
  * Description:       Shows Triad Wealth Partners team members on advisor websites. Team data is managed centrally on triadwealthpartners.com and synced to each site.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.4
  * Requires PHP:      8.0
  * Author:            Triad Partners
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TWTC_VERSION', '0.1.0' );
+define( 'TWTC_VERSION', '0.1.1' );
 define( 'TWTC_FILE', __FILE__ );
 define( 'TWTC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TWTC_URL', plugin_dir_url( __FILE__ ) );

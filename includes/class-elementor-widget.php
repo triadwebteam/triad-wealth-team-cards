@@ -49,9 +49,12 @@ class Elementor_Widget extends Widget_Base {
 		return true;
 	}
 
-	public function has_widget_inner_wrapper(): bool {
-		return false;
-	}
+	/*
+	 * No has_widget_inner_wrapper() override: Elementor drops the
+	 * .elementor-widget-container only when the Optimized Markup experiment is
+	 * on, and its Advanced-tab margin/padding CSS targets that container
+	 * whenever the experiment is off. Forcing false lost those settings there.
+	 */
 
 	private function tri( string $id, string $label, string $help = '' ): void {
 		$this->add_control(

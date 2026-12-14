@@ -128,7 +128,7 @@ final class Renderer {
 		}
 
 		$html .= '<div class="twtc__body">';
-		$html .= sprintf( '<%1$s class="twtc__name">%2$s</%1$s>', $o['name_tag'], esc_html( $m['name'] ) );
+		$html .= sprintf( '<%1$s class="twtc__name">%2$s</%1$s>', $o['name_tag'], self::name_html( $m['name'] ) );
 		if ( $o['show_title'] && '' !== $m['title'] ) {
 			$html .= '<p class="twtc__title">' . esc_html( $m['title'] ) . '</p>';
 		}
@@ -187,7 +187,7 @@ final class Renderer {
 				$templates .= self::photo( $m, 'large', 'twtc__modal-media' );
 			}
 			$templates .= '<div class="twtc__modal-body">';
-			$templates .= '<h2 class="twtc__modal-name" id="' . esc_attr( $name_id ) . '">' . esc_html( $m['name'] ) . '</h2>';
+			$templates .= '<h2 class="twtc__modal-name" id="' . esc_attr( $name_id ) . '">' . self::name_html( $m['name'] ) . '</h2>';
 			if ( '' !== $m['title'] ) {
 				$templates .= '<p class="twtc__modal-title">' . esc_html( $m['title'] ) . '</p>';
 			}
@@ -199,6 +199,13 @@ final class Renderer {
 			'<dialog class="twtc__modal" aria-labelledby=""><button type="button" class="twtc__close" data-twtc-close aria-label="%1$s"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button><div class="twtc__modal-content"></div></dialog>',
 			esc_attr__( 'Close', 'triad-wealth-team-cards' )
 		);
+	}
+
+	/**
+	 * Escaped name with ®/™/℠ set as superscripts (credentials like CFP®).
+	 */
+	public static function name_html( string $name ): string {
+		return (string) preg_replace( '/(\x{00AE}|\x{2122}|\x{2120})/u', '<sup class="twtc__mark">$1</sup>', esc_html( $name ) );
 	}
 
 	private static function arrow(): string {
