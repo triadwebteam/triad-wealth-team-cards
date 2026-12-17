@@ -19,6 +19,7 @@ final class Plugin {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'register_assets' ) );
 		add_action( 'elementor/frontend/after_register_styles', array( __CLASS__, 'register_assets' ) );
 		add_action( 'elementor/widgets/register', array( __CLASS__, 'register_widget' ) );
+		add_filter( 'wp_content_img_tag', array( Renderer::class, 'keep_sizes' ), 20 );
 	}
 
 	public static function register_assets(): void {

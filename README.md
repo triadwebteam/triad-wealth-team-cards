@@ -53,4 +53,4 @@ All three routes require `manage_options`, e.g. an Application Password:
 2. Commit, then tag and push: `git tag v0.2.0 && git push --tags`.
 3. GitHub Actions builds `triad-wealth-team-cards.zip` and attaches it to the release.
 
-Sites then see the update in **Plugins**. Because the repo is private, each site needs a read-only (fine-grained, Contents: read) token. Set it with `define( 'TWTC_GITHUB_TOKEN', '…' );` in wp-config.php, or under **Settings → Triad Wealth Team → Advanced**.
+Sites then see the update in **Plugins** (checked every 6 hours, or at once with *Check again* on Dashboard → Updates). The repo is public, so no token is needed: the plugin reads the latest version from the `releases/latest` redirect and downloads the release zip directly, without the rate-limited GitHub API.

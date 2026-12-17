@@ -66,10 +66,6 @@ final class Admin {
 			if ( ! isset( $input['members'] ) ) {
 				$input['members'] = array();
 			}
-			// Leaving the token field blank keeps the saved token.
-			if ( '' === ( $input['github_token'] ?? '' ) && empty( $input['github_token_clear'] ) ) {
-				$input['github_token'] = $current['github_token'];
-			}
 		}
 
 		$before = $current['mode'];
@@ -200,20 +196,6 @@ final class Admin {
 							<td><input type="url" class="regular-text code" id="twtc-src" name="<?php echo esc_attr( $name ); ?>[source_url]" value="<?php echo esc_attr( $s['source_url'] ); ?>"></td>
 						</tr>
 						<?php endif; ?>
-						<tr>
-							<th scope="row"><label for="twtc-token"><?php esc_html_e( 'GitHub token (updates)', 'triad-wealth-team-cards' ); ?></label></th>
-							<td>
-								<?php if ( defined( 'TWTC_GITHUB_TOKEN' ) && TWTC_GITHUB_TOKEN ) : ?>
-									<p><?php esc_html_e( 'Set in wp-config.php (TWTC_GITHUB_TOKEN).', 'triad-wealth-team-cards' ); ?></p>
-								<?php else : ?>
-									<input type="password" class="regular-text code" id="twtc-token" autocomplete="off" name="<?php echo esc_attr( $name ); ?>[github_token]" value="" placeholder="<?php echo $s['github_token'] ? esc_attr__( 'Saved – leave blank to keep', 'triad-wealth-team-cards' ) : ''; ?>">
-									<?php if ( $s['github_token'] ) : ?>
-										<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[github_token_clear]" value="1"> <?php esc_html_e( 'Remove saved token', 'triad-wealth-team-cards' ); ?></label>
-									<?php endif; ?>
-									<p class="description"><?php esc_html_e( 'Read-only token for the private plugin repository, so this site can install plugin updates.', 'triad-wealth-team-cards' ); ?></p>
-								<?php endif; ?>
-							</td>
-						</tr>
 					</table>
 				</details>
 
@@ -333,7 +315,7 @@ final class Admin {
 			<?php foreach ( $ordered as $id => $m ) : ?>
 				<li>
 					<span class="twtc-handle dashicons dashicons-menu" aria-hidden="true"></span>
-					<input type="checkbox" id="twtc-m-<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>[members][]" value="<?php echo esc_attr( $id ); ?>" <?php checked( in_array( $id, $selected, true ) ); ?>>
+					<input type="checkbox" id="twtc-m-<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>[members][]" value="<?php echo esc_attr( $id ); ?>" <?php checked( in_array( (string) $id, $selected, true ) ); ?>>
 					<?php
 					if ( ! empty( $m['photo_id'] ) ) {
 						echo wp_get_attachment_image( (int) $m['photo_id'], 'thumbnail', false, array( 'alt' => '' ) );

@@ -52,7 +52,7 @@ final class Rest_Config {
 
 	public static function get(): \WP_REST_Response {
 		$s = Settings::all();
-		unset( $s['github_token'], $s['intro_text'], $s['disclaimer_text'] );
+		unset( $s['intro_text'], $s['disclaimer_text'] );
 
 		$members = array();
 		foreach ( Repository::members() as $m ) {

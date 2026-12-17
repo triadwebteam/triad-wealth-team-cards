@@ -124,7 +124,10 @@ final class Renderer {
 		$html = '<article class="' . esc_attr( $classes ) . '">';
 
 		if ( $o['show_photo'] ) {
-			$html .= self::photo( $m, $o['image_size'], 'twtc__media' );
+			// Cards crop the photo (object-fit: cover), so the file must cover the
+			// box's height as well as its width. List photos stay small.
+			$sizes = 'list' === $o['layout'] ? '240px' : '(max-width: 767px) 100vw, 600px';
+			$html .= self::photo( $m, $o['image_size'], 'twtc__media', $sizes );
 		}
 
 		$html .= '<div class="twtc__body">';
@@ -153,21 +156,21 @@ final class Renderer {
 		return $html;
 	}
 
-	private static function photo( array $m, string $size, string $class ): string {
+	private static function photo( array $m, string $size, string $class, string $sizes = '' ): string {
 		$id = (int) ( $m['photo_id'] ?? 0 );
 		if ( $id && wp_attachment_is_image( $id ) ) {
 			// Decorative: the name sits right next to it.
-			$img = wp_get_attachment_image(
-				$id,
-				$size,
-				false,
-				array(
-					'class'    => 'twtc__img',
-					'alt'      => '',
-					'loading'  => 'lazy',
-					'decoding' => 'async',
-				)
+			$attr = array(
+				'class'    => 'twtc__img',
+				'alt'      => '',
+				'loading'  => 'lazy',
+				'decoding' => 'async',
 			);
+			if ( '' !== $sizes ) {
+				$attr['sizes'] = $sizes;
+				$attr['class'] .= ' twtc__img--cover';
+			}
+			$img = self::keep_sizes( wp_get_attachment_image( $id, $size, false, $attr ) );
 			return '<div class="' . esc_attr( $class ) . '">' . $img . '</div>';
 		}
 
@@ -199,6 +202,19 @@ final class Renderer {
 			'<dialog class="twtc__modal" aria-labelledby=""><button type="button" class="twtc__close" data-twtc-close aria-label="%1$s"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button><div class="twtc__modal-content"></div></dialog>',
 			esc_attr__( 'Close', 'triad-wealth-team-cards' )
 		);
+	}
+
+	/**
+	 * WP 6.7+ prepends "auto" to a lazy image's sizes, here and again when the
+	 * page content is filtered. The browser then picks a file by the box's width
+	 * alone, which is too small once a portrait card crops a square photo and
+	 * scales it up: soft photos on 1x screens. Card photos carry their own sizes.
+	 */
+	public static function keep_sizes( string $tag ): string {
+		if ( ! str_contains( $tag, 'twtc__img--cover' ) ) {
+			return $tag;
+		}
+		return str_replace( 'sizes="auto, ', 'sizes="', $tag );
 	}
 
 	/**

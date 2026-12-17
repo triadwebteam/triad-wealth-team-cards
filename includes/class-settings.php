@@ -31,7 +31,6 @@ final class Settings {
 			'show_intro'      => 1,
 			'show_disclaimer' => 1,
 			'firm_name'       => '',
-			'github_token'    => '',
 			// Source mode only: the central disclosure copy served to every site.
 			'intro_text'      => self::DEFAULT_INTRO,
 			'disclaimer_text' => self::DEFAULT_DISCLAIMER,
@@ -55,13 +54,6 @@ final class Settings {
 	public static function firm_name(): string {
 		$name = trim( (string) self::get( 'firm_name' ) );
 		return '' !== $name ? $name : wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
-	}
-
-	public static function github_token(): string {
-		if ( defined( 'TWTC_GITHUB_TOKEN' ) && TWTC_GITHUB_TOKEN ) {
-			return (string) TWTC_GITHUB_TOKEN;
-		}
-		return (string) self::get( 'github_token' );
 	}
 
 	/**
@@ -93,7 +85,6 @@ final class Settings {
 		}
 
 		$out['firm_name']       = sanitize_text_field( $input['firm_name'] ?? '' );
-		$out['github_token']    = sanitize_text_field( $input['github_token'] ?? '' );
 		$out['intro_text']      = wp_kses_post( $input['intro_text'] ?? $d['intro_text'] );
 		$out['disclaimer_text'] = wp_kses_post( $input['disclaimer_text'] ?? $d['disclaimer_text'] );
 
